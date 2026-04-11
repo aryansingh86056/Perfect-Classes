@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery – Perfect Classes, Nallasopara East</title>
+<link rel="icon" type="image/png" href="favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #002147;
+    --navy-light: #003070;
+    --navy-dark: #001030;
+    --gold: #FFD700;
+    --gold-dark: #e6c000;
+    --gold-pale: rgba(255,215,0,0.12);
+    --white: #ffffff;
+    --off-white: #f8f7f3;
+    --gray-light: #f0eff9;
+    --gray-text: #5a607a;
+    --text-dark: #111827;
+    --shadow: 0 4px 24px rgba(0,33,71,0.10);
+    --shadow-lg: 0 12px 48px rgba(0,33,71,0.16);
+    --radius: 14px;
+    --radius-lg: 22px;
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
+  body { font-family: var(--font-body); color: var(--text-dark); background: var(--off-white); line-height: 1.65; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+
+  .container { width: 92%; max-width: 1160px; margin: 0 auto; }
+
+  /* NAVBAR */
+  #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--navy-dark); box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+  #navbar .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .nav-logo { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; color: var(--white); display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo span { font-family: var(--font-body); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-top: 3px; }
+  .nav-logo em { font-style: normal; color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.82); position: relative; transition: color var(--transition); padding-bottom: 2px; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--gold); border-radius: 2px; transition: width var(--transition); }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+  .nav-links a.active { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy-dark) !important; padding: 8px 22px; border-radius: 100px; font-weight: 600 !important; }
+  .nav-cta:hover { background: var(--gold-dark); }
+  .nav-cta::after { display: none !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 1100; }
+  .hamburger span { display: block; width: 26px; height: 2.5px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+  .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .mobile-nav { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--navy-dark); z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 36px; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--white); transition: color var(--transition); }
+  .mobile-nav a:hover, .mobile-nav a.active { color: var(--gold); }
+
+  /* PAGE HERO */
+  .page-hero { background: var(--navy); padding: 110px 0 64px; text-align: center; position: relative; overflow: hidden; }
+  .page-hero::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,215,0,0.07) 0%, transparent 65%); pointer-events: none; }
+  .back-link { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 0.85rem; font-weight: 500; margin-bottom: 24px; transition: color var(--transition); }
+  .back-link:hover { color: var(--gold); }
+  .page-hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; color: var(--white); margin-bottom: 14px; }
+  .page-hero h1 em { font-style: normal; color: var(--gold); }
+  .page-hero p { font-size: 1.05rem; color: rgba(255,255,255,0.65); max-width: 500px; margin: 0 auto; }
+
+  /* GALLERY GRID — masonry columns, natural heights */
+  .gallery-grid { columns: 3; column-gap: 14px; margin-bottom: 48px; }
+  .gal-item { break-inside: avoid; margin-bottom: 14px; border-radius: var(--radius); overflow: hidden; position: relative; background: #dde2ee; cursor: pointer; display: block; }
+  .gal-item img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+  .gal-item:hover img { transform: scale(1.06); }
+
+
+  /* LIGHTBOX */
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,10,25,0.95); z-index: 9000; align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; }
+  .lightbox-img { max-width: 88vw; max-height: 82vh; border-radius: var(--radius); box-shadow: 0 32px 80px rgba(0,0,0,0.6); object-fit: contain; display: block; }
+  .lightbox-close { position: absolute; top: 20px; right: 24px; background: rgba(255,255,255,0.12); border: none; color: var(--white); font-size: 1.3rem; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background var(--transition); }
+  .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+  .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.12); border: none; color: var(--white); font-size: 1.6rem; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background var(--transition); }
+  .lightbox-nav:hover { background: rgba(255,255,255,0.25); }
+  .lightbox-prev { left: 20px; }
+  .lightbox-next { right: 20px; }
+  .lightbox-counter { position: absolute; top: 24px; left: 24px; color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+
+  /* INSTAGRAM BUTTON */
+  .instagram-wrap { text-align: center; margin-bottom: 32px; }
+  .btn-instagram { display: inline-flex; align-items: center; gap: 12px; padding: 14px 32px; border-radius: 100px; font-family: var(--font-body); font-weight: 600; font-size: 0.95rem; background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff; transition: var(--transition); border: none; cursor: pointer; }
+  .btn-instagram:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(220,39,67,0.4); }
+  .btn-instagram svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+  /* BACK BTN */
+  .gallery-back-wrap { text-align: center; padding-bottom: 80px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: 100px; font-family: var(--font-body); font-weight: 600; font-size: 0.95rem; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
+  .btn-gold { background: var(--gold); color: var(--navy-dark); }
+  .btn-gold:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,215,0,0.4); }
+
+  /* SCROLL TOP */
+  .scroll-top { position: fixed; bottom: 28px; right: 28px; width: 46px; height: 46px; background: var(--gold); color: var(--navy-dark); border: none; border-radius: 50%; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 16px rgba(255,215,0,0.4); opacity: 0; transform: translateY(16px); transition: var(--transition); z-index: 900; display: flex; align-items: center; justify-content: center; }
+  .scroll-top.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .gallery-grid { columns: 2; }
+  }
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-nav { display: flex; }
+    .gallery-grid { columns: 2; column-gap: 10px; }
+    .gal-item { margin-bottom: 10px; }
+    .lightbox-nav { width: 40px; height: 40px; font-size: 1.2rem; }
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+  }
+  @media (max-width: 460px) {
+    .gallery-grid { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html#home" class="nav-logo">
+        <span>Est. 2011 &nbsp;·&nbsp; R.K. Sir's</span>
+        <div><em>Perfect</em> Classes</div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#courses">Courses</a></li>
+        <li><a href="index.html#results">Results</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html#home" class="mobile-link">Home</a>
+  <a href="index.html#courses" class="mobile-link">Courses</a>
+  <a href="index.html#results" class="mobile-link">Results</a>
+  <a href="gallery.html" class="mobile-link active">Gallery</a>
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <a href="index.html" class="back-link">← Back to Main Site</a>
+    <h1>Our <em>Gallery</em></h1>
+    <p>Moments from classrooms, celebrations, and the everyday brilliance of our students and faculty.</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section style="padding: 0 0 0;">
+  <div class="container">
+
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- Row 1: real photos -->
+      <div class="gal-item" data-cat="students" data-caption="Our Achievers — students recognised for excellence">
+        <img src="img2.jpg" alt="Students at Perfect Classes" loading="lazy">
+      </div>
+      
+      <div class="gal-item" data-cat="events" data-caption="Teacher's Day Celebration with students">
+        <img src="img3.jpg" alt="Teacher's Day Celebration" loading="lazy">
+      </div>
+      
+      <div class="gal-item" data-cat="events">
+        <img src="pic1.jpg" loading="lazy">
+      </div>
+      
+      <div class="gal-item" data-cat="events">
+        <img src="pic2.jpg" loading="lazy">
+      </div>
+      
+      <div class="gal-item" data-cat="events">
+        <img src="pic3.jpg" loading="lazy">
+      </div>
+      
+      <div class="gal-item" data-cat="events">
+        <img src="pic4.jpg" loading="lazy">
+      </div>
+      
+      <div class="gal-item" data-cat="events">
+        <img src="pic5.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic6.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic7.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic8.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic10.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic11.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic12.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic14.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic15.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic16.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic17.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic18.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic19.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic20.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic21.jpg" loading="lazy">
+      </div>
+      <div class="gal-item" data-cat="events">
+        <img src="pic22.jpg" loading="lazy">
+      </div>
+
+      <!-- Placeholder slots -->
+
+    </div>
+
+    <!-- Instagram Button -->
+    <div class="instagram-wrap">
+      <a href="https://www.instagram.com/perfect_class.es?igsh=b2VmN2QyOTJ1Mzdm" target="_blank" class="btn-instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        View More on Instagram
+      </a>
+    </div>
+
+    <div class="gallery-back-wrap">
+      <a href="index.html" class="btn btn-gold">← Back to Main Site</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#8592;</button>
+  <img src="" alt="" class="lightbox-img" id="lightboxImg">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext">&#8594;</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" title="Back to top">↑</button>
+
+<script>
+  // Hamburger
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburgerBtn.addEventListener('click', () => {
+    hamburgerBtn.classList.toggle('open');
+    mobileNav.classList.toggle('open');    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburgerBtn.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Scroll top
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 300);
+  });
+  document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Lightbox
+  let lightboxItems = [];
+  let currentIndex = 0;
+
+  function buildLightboxItems() {
+    lightboxItems = [];
+    document.querySelectorAll('.gal-item').forEach(item => {
+      const img = item.querySelector('img');
+      if (!img) return;
+      lightboxItems.push({ src: img.src, alt: img.alt, caption: item.dataset.caption || '' });
+    });
+  }
+
+  function openLightbox(index) {
+    currentIndex = index;
+    const item = lightboxItems[currentIndex];
+    document.getElementById('lightboxImg').src = item.src;
+    document.getElementById('lightboxImg').alt = item.alt;
+    document.getElementById('lightboxCounter').textContent = (currentIndex + 1) + ' / ' + lightboxItems.length;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showPrev() {
+    currentIndex = (currentIndex - 1 + lightboxItems.length) % lightboxItems.length;
+    openLightbox(currentIndex);
+  }
+
+  function showNext() {
+    currentIndex = (currentIndex + 1) % lightboxItems.length;
+    openLightbox(currentIndex);
+  }
+
+  buildLightboxItems();
+
+  document.querySelectorAll('.gal-item').forEach(item => {
+    const img = item.querySelector('img');
+    if (!img) return;
+    item.addEventListener('click', () => {
+      const idx = lightboxItems.findIndex(i => i.src === img.src);
+      if (idx !== -1) openLightbox(idx);
+    });
+  });
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', showPrev);
+  document.getElementById('lightboxNext').addEventListener('click', showNext);
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showPrev();
+    if (e.key === 'ArrowRight') showNext();
+  });
+</script>
+</body>
+</html>
